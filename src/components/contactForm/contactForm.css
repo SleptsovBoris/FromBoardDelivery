@@ -1,0 +1,38 @@
+#contact {
+  background-color: var(--component-bg);
+  border-radius: 16px;
+
+  & .contact-grid {
+    padding-block: 64px;
+
+    & h2 {
+      font-weight: 900;
+      text-align: center;
+      grid-column: 5 / 4 span;
+    }
+
+    & .contact-form {
+      grid-column: 5 / 4 span;
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(6, 1fr);
+
+      & .form-group {
+        grid-column: 3 span;
+
+        &:has(> textarea) {
+          grid-column: 6 span;
+        }
+
+        & textarea {
+          width: 100%;
+          min-height: 150px;
+        }
+      }
+
+      & button {
+        grid-column: 6 span;
+      }
+    }
+  }
+}

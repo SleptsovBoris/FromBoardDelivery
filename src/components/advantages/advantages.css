@@ -1,0 +1,25 @@
+.advantages {
+  text-align: center;
+
+  & h2 {
+    font-weight: 900;
+    margin-bottom: 24px;
+  }
+
+  & .advantages-grid {
+    grid-template-columns: repeat(3, 1fr);
+
+    & .advantage-card {
+      display: flex;
+      text-align: start;
+      padding: 24px;
+      gap: 12px;
+
+      & .advantage-card-text {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  }
+}

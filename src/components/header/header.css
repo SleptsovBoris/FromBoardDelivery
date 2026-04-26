@@ -1,0 +1,43 @@
+.header {
+  background-color: var(--component-bg);
+  padding-block: 24px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+
+  & .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    & .header-logo-text {
+      font-weight: 900;
+    }
+  }
+
+  & .header-info {
+    display: inherit;
+
+    & .header-cost {
+      text-align: end;
+      border-right: 1px solid var(--accent);
+      padding-right: 12px;
+    }
+
+    & .header-contact {
+      text-align: end;
+      padding-left: 12px;
+
+      & .header-tel {
+        font-weight: 900;
+      }
+
+      & .header-tel-text {
+        font-weight: 300;
+      }
+    }
+  }
+}

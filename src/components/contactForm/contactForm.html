@@ -1,0 +1,30 @@
+<section id="contact" class="container ">
+  <div class="contact-grid grid">
+    <h2 class="text-3xl">Остались вопросы?</h2>
+    <form id="contact-form" class="contact-form">
+      <div class="form-group">
+        <input class="form-input" id="contact-name" name="name" type="text" placeholder="Имя">
+        <div class="error-message" id="contact-name-error"></div>
+      </div>
+      <div class="form-group">
+        <input class="form-input" id="contact-email" name="email" type="email" placeholder="Почта">
+        <div class="error-message" id="contact-email-error"></div>
+      </div>
+      <div class="form-group">
+        <input class="form-input" id="contact-phone" name="phone" type="tel" placeholder="Телефон">
+        <div class="error-message" id="contact-phone-error"></div>
+      </div>
+      <div class="form-group">
+        <input class="form-input" id="contact-topic" name="topic" type="text" placeholder="Тема вопроса">
+        <div class="error-message" id="contact-topic-error"></div>
+      </div>
+      <div class="form-group">
+        <textarea class="text-base form-input" id="contact-question" name="question"
+          placeholder="Сообщение..."></textarea>
+        <div class="error-message" id="contact-question-error"></div>
+      </div>
+      <button class="btn" type="submit">Оставить заявку</button>
+    </form>
+  </div>
+  <script type="module" src="/src/components/contactForm/contactForm.js"></script>
+</section>
