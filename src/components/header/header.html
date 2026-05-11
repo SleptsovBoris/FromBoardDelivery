@@ -2,32 +2,41 @@
   <div class="container">
     <div class="header-top">
       <div class="header-logo">
-        <img src="/src/assets/logo.svg" alt="">
-        <p class="header-logo-text text-2xl">FromBoard Delivery</p>
+        <img src="/images/logo.svg" alt="">
+        <a class="header-logo-text" href="#">FromBoard Delivery</a>
       </div>
 
       <div class="header-info">
-        <div class="header-cost text-base">
+        <div class="header-cost">
           <p>Доставляем товары из заграницы в Россию</p>
           <p>Стоимость от 550 рублей за заказ</p>
           <p>1 $ = 93 ₽ | 1 € = 99 ₽ | 1 ¥ = 13 ₽</p>
         </div>
         <div class="header-contact">
-          <p class="header-tel text-4xl">+7 (800) 123 45-67</p>
-          <p class="header-tel-text text-2xl">Звонки по России бесплатны</p>
+          <p class="header-tel">+7 (800) 123 45-67</p>
+          <p class="header-tel-text">Звонки по России бесплатны</p>
+          <button class="burger" aria-label="Открыть меню" aria-expanded="false" data-burger>
+            <span class="burger-line"></span>
+          </button>
         </div>
       </div>
 
     </div>
-    <nav class="nav">
-      <ul class="nav-list">
-        <li class="nav-item"><a class="nav-link" href="#calculate">Калькулятор</a></li>
-        <li class="nav-item"><a class="nav-link" href="#advantages">О нас</a></li>
-        <li class="nav-item"><a class="nav-link" href="#guarantees">Гарантии</a></li>
-        <li class="nav-item"><a class="nav-link" href="#reviews">Отзывы</a></li>
-      </ul>
-      <a href="#contact" class="btn-link btn">Оставить заявку</a>
-    </nav>
+    <div class="header-bottom" data-menu>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="#hero" data-menu-item>Калькулятор</a></li>
+          <li class="nav-item"><a class="nav-link" href="#advantages" data-menu-item>О нас</a></li>
+          <li class="nav-item"><a class="nav-link" href="#guarantees" data-menu-item>Гарантии</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reviews" data-menu-item>Отзывы</a></li>
+        </ul>
+        <a href="#contact" class="btn-link btn" data-menu-item>Оставить заявку</a>
+      </nav>
+      <div class="nav-cost">
+        <p>Доставляем товары из заграницы в Россию</p>
+        <p>Стоимость от 550 рублей за заказ</p>
+        <p>1 $ = 93 ₽ | 1 € = 99 ₽ | 1 ¥ = 13 ₽</p>
+      </div>
+    </div>
   </div>
-
 </header>

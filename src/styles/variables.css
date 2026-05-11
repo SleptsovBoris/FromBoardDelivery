@@ -9,7 +9,9 @@
   --purple-300: #c4b5fd;
   --purple-400: #a78bfa;
   --purple-500: #8b5cf6;
+  --purple-700: #6d28d9;
   --red-600: #dc2626;
+  --green-500: #22c55e;
 
   /* Semantic */
   --bg: var(--gray-200);
@@ -19,13 +21,55 @@
   --text-inverted: var(--gray-50);
   --text-disclaimer: var(--gray-600);
   --border: var(--gray-900);
-  --border-focus: var(var(--purple-500));
+  --border-accent: var(--purple-400);
+  --border-focus: var(--purple-500);
   --accent: var(--purple-500);
   --accent-hover: var(--purple-400);
   --accent-focus: var(--purple-500);
+  --accent-active: var(--purple-700);
   --placeholder: var(--gray-400);
   --error: var(--red-600);
+  --toast-success: var(--green-500);
 
   /* Spacing */
-  --container-width: 1536px;
+  --content-width: 1536px;
+  --container-offset: 15px;
+  --container-width: calc(var(--content-width) + (var(--container-offset) * 2));
+
+  /* Font-sizing */
+  --fs-text-xs: 0.75rem;
+  --fs-text-sm: 0.875rem;
+  --fs-text-base: 1rem;
+  --fs-text-lg: 1.125rem;
+  --fs-text-xl: 1.25rem;
+  --fs-text-2xl: 1.5rem;
+  --fs-text-3xl: 1.875rem;
+  --fs-text-4xl: 2.25rem;
+
+  --lh-text-xs: 1rem;
+  --lh-text-sm: 1.25rem;
+  --lh-text-base: 1.5rem;
+  --lh-text-lg: 1.75rem;
+  --lh-text-xl: 1.75rem;
+  --lh-text-2xl: 2rem;
+  --lh-text-3xl: 2.25rem;
+  --lh-text-4xl: 2.5rem;
+}
+
+@media (max-width: 1536px) {
+  :root {
+    --content-width: 1024px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --content-width: 768px;
+  }
+}
+
+@media (max-width: 758px) {
+  :root {
+    --content-width: 640px;
+  }
 }

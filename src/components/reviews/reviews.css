@@ -4,6 +4,8 @@
   & h2 {
     font-weight: 900;
     margin-bottom: 32px;
+    font-size: var(--fs-text-3xl);
+    line-height: var(--lh-text-3xl);
   }
 }
 
@@ -15,11 +17,12 @@
 
 .slide {
   display: inline-block;
-  max-width: 626px;
-}
+  width: 626px;
+  height: 100%;
 
-.slide:nth-child(odd) {
-  margin-right: 24px;
+  &:nth-child(odd) {
+    margin-right: 24px;
+  }
 }
 
 .review {
@@ -27,21 +30,25 @@
   flex-direction: column;
   justify-content: space-between;
   position: relative;
+  gap: 24px;
+  width: 100%;
+  height: 100%;
+  break-inside: avoid;
   background-color: var(--component-bg);
   padding: 32px 43px;
-  width: 100%;
-  height: 350px;
   text-align: start;
   border-radius: 16px;
 
   & .review-text {
     font-weight: 700;
+    font-size: var(--fs-text-2xl);
+    line-height: var(--lh-text-2xl);
   }
 
   & .review-img {
     position: absolute;
-    bottom: 55px;
-    right: 24px;
+    bottom: 40px;
+    right: 18px;
     width: 75px;
     height: 75px;
   }
@@ -49,6 +56,8 @@
   & .review-author {
     font-weight: 300;
     text-align: start;
+    font-size: var(--fs-text-2xl);
+    line-height: var(--lh-text-2xl);
   }
 }
 
@@ -56,10 +65,11 @@
   overflow-x: hidden;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  width: 1276px;
-  max-height: 350px;
   columns: 1;
-  grid-column: 2 / 10 span;
+  column-fill: auto;
+  width: 1276px;
+  height: 350px;
+  grid-column: 2 / 12;
 
   anchor-name: --reviews-carousel;
 
@@ -90,19 +100,135 @@
 
   &::scroll-button(left) {
     content: '';
-    background-image: url('/src/assets/previous.svg');
+    background-image: url('/images/previous.svg');
     left: calc(anchor(left) - 107px);
-    bottom: calc(anchor(top) - 200px);
+    bottom: calc(anchor(top) - 179px);
   }
 
   &::scroll-button(right) {
     content: '';
-    background-image: url('/src/assets/next.svg');
+    background-image: url('/images/next.svg');
     right: calc(anchor(right) - 107px);
-    bottom: calc(anchor(top) - 200px);
+    bottom: calc(anchor(top) - 179px);
   }
 }
 
 .carousel::column {
   scroll-snap-align: center;
+}
+
+@media (max-width: 1536px) {
+  .carousel-container {
+    grid-template-columns: repeat(10, 1fr);
+  }
+  .carousel {
+    width: 816px;
+    height: 296px;
+    grid-column: 2 / 10;
+
+    &::scroll-button(left),
+    &::scroll-button(right) {
+      bottom: calc(anchor(top) - 142px);
+    }
+  }
+  .slide {
+    width: 396px;
+  }
+  .review {
+    padding: 16px;
+
+    & .review-text {
+      font-size: var(--fs-text-lg);
+      line-height: var(--lh-text-lg);
+    }
+
+    & .review-author {
+      font-size: var(--fs-text-lg);
+      line-height: var(--lh-text-lg);
+    }
+
+    & .review-img {
+      bottom: 3px;
+      right: 23px;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .carousel-container {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .carousel {
+    width: 570px;
+    height: 224px;
+    grid-column: 2 / 8;
+
+    &::scroll-button(left) {
+      left: calc(anchor(left) - 93px);
+      bottom: calc(anchor(top) - 116px);
+    }
+    &::scroll-button(right) {
+      right: calc(anchor(right) - 93px);
+      bottom: calc(anchor(top) - 116px);
+    }
+  }
+  .slide {
+    width: 570px;
+  }
+  .review {
+    padding: 32px 16px;
+
+    & .review-text {
+      font-size: var(--fs-text-lg);
+      line-height: var(--lh-text-lg);
+    }
+
+    & .review-author {
+      font-size: var(--fs-text-base);
+      line-height: var(--lh-text-base);
+    }
+
+    & .review-img {
+      bottom: 8px;
+      right: 16px;
+    }
+  }
+}
+
+@media (max-width: 758px) {
+  .carousel {
+    margin-inline: 16px;
+    width: 442px;
+    height: 280px;
+
+    &::scroll-button(left) {
+      left: calc(anchor(left) - 93px);
+      bottom: calc(anchor(top) - 144px);
+    }
+    &::scroll-button(right) {
+      right: calc(anchor(right) - 93px);
+      bottom: calc(anchor(top) - 144px);
+    }
+  }
+  .slide {
+    width: 442px;
+  }
+  .review {
+    padding: 32px 16px;
+
+    & .review-text {
+      font-size: var(--fs-text-lg);
+      line-height: var(--lh-text-lg);
+    }
+
+    & .review-author {
+      font-size: var(--fs-text-base);
+      line-height: var(--lh-text-base);
+    }
+
+    & .review-img {
+      bottom: 16px;
+      right: 20px;
+    }
+  }
 }

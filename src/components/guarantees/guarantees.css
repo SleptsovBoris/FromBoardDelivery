@@ -14,6 +14,13 @@
       & h2 {
         font-weight: 900;
         margin-bottom: 12px;
+        font-size: var(--fs-text-3xl);
+        line-height: var(--lh-text-3xl);
+      }
+
+      & p {
+        font-size: var(--fs-text-base);
+        line-height: var(--lh-text-base);
       }
     }
 
@@ -22,6 +29,12 @@
 
       & li {
         grid-column: 3 span;
+
+        & h3 {
+          font-weight: 900;
+          font-size: var(--fs-text-lg);
+          line-height: var(--lh-text-lg);
+        }
       }
     }
   }
@@ -30,5 +43,49 @@
     min-width: 315px;
     border-radius: 12px;
     padding: 12px 28px;
+  }
+}
+
+@media (max-width: 1536px) {
+  .guarantee .guarantee-grid {
+    & .guarantee-text {
+      grid-column: 2 / 8 span;
+    }
+
+    & .guarantee-list {
+      grid-column: 2 / 8 span;
+      grid-template-columns: repeat(8, 1fr);
+
+      & li {
+        grid-column: 4 span;
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .guarantee .guarantee-grid {
+    & .guarantee-text {
+      grid-column: 8 span;
+      padding-inline: 20px;
+    }
+
+    & .guarantee-list {
+      grid-column: 8 span;
+      grid-template-columns: repeat(8, 1fr);
+
+      & li {
+        grid-column: 4 span;
+      }
+    }
+  }
+}
+
+@media (max-width: 758px) {
+  .guarantee .guarantee-grid .guarantee-list {
+    grid-template-columns: repeat(10, 1fr);
+    & li {
+      grid-column: 3 / 6 span;
+    }
   }
 }

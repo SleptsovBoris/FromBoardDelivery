@@ -1,9 +1,11 @@
 .advantages {
   text-align: center;
 
-  & h2 {
+  & .advantages-title {
     font-weight: 900;
     margin-bottom: 24px;
+    font-size: var(--fs-text-3xl);
+    line-height: var(--lh-text-3xl);
   }
 
   & .advantages-grid {
@@ -19,7 +21,66 @@
         display: flex;
         flex-direction: column;
         gap: 12px;
+
+        & .advantage-card-text-title {
+          font-size: var(--fs-text-2xl);
+          line-height: var(--lh-text-2xl);
+        }
+
+        & p {
+          font-size: var(--fs-text-sm);
+          line-height: var(--lh-text-sm);
+        }
       }
     }
+  }
+}
+
+@media (max-width: 1536px) {
+  .advantages {
+    & .advantages-grid {
+      grid-template-columns: repeat(10, 1fr);
+      & .advantage-card {
+        grid-column: 5 span;
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .advantages {
+    & .advantages-grid {
+      grid-template-columns: repeat(8, 1fr);
+      & .advantage-card {
+        grid-column: 4 span;
+        padding: 0;
+
+        & img {
+          width: 108px;
+          height: 108px;
+        }
+
+        & .advantage-card-text {
+          & .advantage-card-text-title {
+            font-size: var(--fs-text-xl);
+            line-height: var(--lh-text-xl);
+          }
+          & p {
+            font-size: var(--fs-text-sm);
+            line-height: var(--lh-text-sm);
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 758px) {
+  .advantages .advantages-grid {
+    grid-template-columns: repeat(10, 1fr);
+  }
+
+  .advantages .advantages-grid .advantage-card {
+    grid-column: 3 / 6 span;
   }
 }

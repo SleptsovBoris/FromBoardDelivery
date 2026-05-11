@@ -2,28 +2,30 @@
 @import './styles/variables.css';
 @import './styles/fonts.css';
 @import './components/header/header.css';
-@import './components/heroForm/heroForm.css';
+@import './components/hero/hero.css';
 @import './components/advantages/advantages.css';
 @import './components/guarantees/guarantees.css';
 @import './components/contactForm/contactForm.css';
 @import './components/footer/footer.css';
 @import './components/reviews/reviews.css';
+@import './components/toast/toast.css';
 
 body {
   display: flex;
+  width: 100%;
   flex-direction: column;
   gap: 72px;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 24px;
   background-color: var(--bg);
 }
 
 .container {
   margin: 0 auto;
   max-width: var(--container-width);
+  padding-inline: var(--container-offset);
 }
 
 .grid {
@@ -33,10 +35,12 @@ body {
 }
 
 input {
-  min-width: 236px;
   height: 48px;
 }
 
+.form-group {
+  position: relative;
+}
 .form-input {
   width: 100%;
 }
@@ -45,6 +49,7 @@ input {
 }
 .error-message {
   position: absolute;
+  bottom: -24px;
   color: var(--error);
   display: none;
 }
@@ -67,11 +72,11 @@ input {
     border-color 0.3s ease-in-out,
     background-color 0.3s ease-in-out;
 
-  &:hover {
-    background-color: var(--accent-hover);
+  &:active {
+    background-color: var(--accent-active);
   }
 
-  &:focus {
+  &:focus-visible {
     outline: none;
     background-color: var(--accent-hover);
     border-color: var(--accent-focus);
@@ -93,11 +98,17 @@ textarea {
   &:hover {
     border-color: var(--accent-hover);
   }
-  &:focus {
+  &:focus-visible {
     border-color: var(--accent-focus);
+    &::placeholder {
+      color: var(--accent-focus);
+    }
   }
   &::placeholder {
     color: var(--placeholder);
+  }
+  &::placeholder:focus {
+    color: var(--text);
   }
 }
 
@@ -124,19 +135,45 @@ textarea {
           border-color 0.3s ease-in-out,
           color 0.3s ease-in-out;
 
-        &:hover {
-          color: var(--accent);
-        }
-        &:focus {
+        &:focus-visible {
           color: var(--accent);
           border-color: var(--accent);
           outline: none;
         }
       }
     }
+  }
+  & .btn-link {
+    width: fit-content;
+  }
+}
 
-    & .btn-link {
-      min-width: 200px;
-    }
+@media (max-width: 1536px) {
+  body {
+    gap: 48px;
+  }
+  .grid {
+    grid-template-columns: repeat(10, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+@media (max-width: 758px) {
+  body {
+    gap: 40px;
+  }
+}
+
+@media (hover: hover) and (any-pointer: fine) {
+  .btn:hover {
+    background-color: var(--accent-hover);
+  }
+  .nav-link:hover {
+    color: var(--accent);
   }
 }

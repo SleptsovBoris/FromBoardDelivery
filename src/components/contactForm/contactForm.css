@@ -7,13 +7,17 @@
 
     & h2 {
       font-weight: 900;
+      font-size: var(--fs-text-3xl);
+      line-height: var(--lh-text-3xl);
       text-align: center;
       grid-column: 5 / 4 span;
+      margin-bottom: 8px;
     }
 
     & .contact-form {
       grid-column: 5 / 4 span;
       display: grid;
+      min-width: 497px;
       gap: 24px;
       grid-template-columns: repeat(6, 1fr);
 
@@ -26,13 +30,36 @@
 
         & textarea {
           width: 100%;
+          height: 100%;
           min-height: 150px;
+          font-size: var(--fs-text-base);
+          line-height: var(--lh-text-base);
         }
       }
 
       & button {
         grid-column: 6 span;
       }
+    }
+  }
+}
+
+@media (max-width: 1536px) {
+  #contact .contact-grid {
+    & h2,
+    .contact-form {
+      width: 497px;
+      grid-column: 4 / 4 span;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  #contact .contact-grid {
+    grid-template-columns: repeat(10, 1fr);
+    & h2,
+    .contact-form {
+      grid-column: 3 / 6 span;
     }
   }
 }

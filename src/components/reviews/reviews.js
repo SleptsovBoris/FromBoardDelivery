@@ -25,7 +25,7 @@ const reviewsData = [
   },
 ];
 
-function renderReviews() {
+export function renderReviews() {
   const carousel = document.getElementById('carousel');
   if (!carousel) return;
 
@@ -33,12 +33,10 @@ function renderReviews() {
   carousel.innerHTML = reviewsData.map(item => 
     `<li class="slide">
       <div class="review">
-        <p class="review-text text-2xl">${item.text}</p>
-        <img class="review-img" src="/src/assets/quotes.svg" alt="Кавычки">
-        <p class="review-author text-2xl">${item.author}</p>
+        <p class="review-text">${item.text}</p>
+        <img class="review-img" src="/images/quotes.svg" alt="Кавычки">
+        <p class="review-author">${item.author}</p>
       </div>
     </li>`
   ).join('');
 }
-
-document.addEventListener('DOMContentLoaded', renderReviews);

@@ -1,0 +1,69 @@
+<section id="hero">
+  <div class="hero container grid">
+    <div class="hero-left">
+      <div class="hero-text">
+        <h1 class="hero-text-title">Без проблемная доставка купленных вещей из США, Европы и Азии в Россию</h1>
+        <p>Сэкономьте на покупках и наслаждайтесь мировыми брендами — наш сервис позволяет вам легко
+          и удобно заказывать
+          товары со всего мира и получать их в России</p>
+      </div>
+      <img src="/images/packaging.png" alt="Коробка" class="picture">
+    </div>
+    <div class="hero-right">
+      <div class="hero-form">
+        <div class="hero-form-text">
+          <h2 class="hero-form-text-title">Калькулятор доставки</h2>
+          <p>Посчитайте, сколько будет стоить перевозка покупки из зарубежа</p>
+        </div>
+
+        <form id="calculator-form" class="calculate-form">
+          <div class="form-group">
+            <input class="form-input" id="clc-name" name="name" autocomplete="name" type="text" placeholder="Имя">
+            <div class="error-message" id="clc-name-error"></div>
+          </div>
+          <div class="form-group">
+            <input class="form-input" id="clc-email" name="email" autocomplete="email" type="email" placeholder="Почта"
+              autocomplete="email">
+            <div class="error-message" id="clc-email-error"></div>
+          </div>
+          <div class="form-group">
+            <input class="form-input" id="clc-phone" name="phone" autocomplete="tel" type="tel" placeholder="Телефон"
+              inputmode="tel">
+            <div class="error-message" id="clc-phone-error"></div>
+          </div>
+          <div class="form-group">
+            <input class="form-input" id="clc-area" name="area" autocomplete="off" type="number"
+              placeholder="Общая площадь, м2">
+            <div class="error-message" id="clc-area-error"></div>
+          </div>
+          <div class="form-group">
+            <input class="form-input" id="clc-weight" name="weight" autocomplete="off" type="number"
+              placeholder="Вес, кг">
+            <div class="error-message" id="clc-weight-error"></div>
+          </div>
+          <div class="form-group">
+            <input class="form-input" id="clc-country" name="country" autocomplete="country" type="text"
+              placeholder="Страна покупки">
+            <div class="error-message" id="clc-country-error"></div>
+          </div>
+          <div class="form-group">
+            <input class="form-input" id="clc-city" name="city" autocomplete="off" type="text"
+              placeholder="Город покупки">
+            <div class="error-message" id="clc-city-error"></div>
+          </div>
+          <div class="form-group">
+            <input class="form-input" id="clc-delivery-region" name="delivery-region" autocomplete="off" type="text"
+              placeholder="Область доставки">
+            <div class="error-message" id="clc-delivery-region-error"></div>
+          </div>
+          <div class="form-group">
+            <input class="form-input" id="clc-delivery-city" name="delivery-city" autocomplete="off" type="text"
+              placeholder="Город доставки">
+            <div class="error-message" id="clc-delivery-city-error"></div>
+          </div>
+          <button type="submit" class="btn">Заказать расчет</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
